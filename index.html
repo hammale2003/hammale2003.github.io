@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mourad Hammale</title>
+    <meta name="description" content="AI and machine learning engineer, London and Paris. Walk down Mourad Street in 3D: every big screen is about something I worked on." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mourad Hammale" />
+    <meta property="og:description" content="AI and machine learning engineer, London and Paris. Walk down Mourad Street in 3D: every big screen is about something I worked on." />
+    <meta property="og:url" content="https://hammale2003.github.io/" />
+    <meta property="og:image" content="https://hammale2003.github.io/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#090d17" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%236aa6ff'/%3E%3Cpath d='M7 23V9h3.4L16 17.2 21.6 9H25v14h-3.5v-8.3L16 22.5l-5.5-7.8V23z' fill='%23090d17'/%3E%3C/svg%3E" />
+    <script>
+      // on a bad line a file of the page itself can get lost: the page opens once more, four times at most, each time a little later. What has already come is not asked for again
+      window.reopen = () => {
+        if (reopen.on) return true; let n; try { n = +sessionStorage.lost || 0; if (n > 3) return false; sessionStorage.lost = n + 1 } catch { return false }
+        const go = () => setTimeout(() => location.reload(), 400 * 2 ** n); navigator.onLine === false ? addEventListener('online', go, { once: true }) : go(); return (reopen.on = true)
+      }
+      addEventListener('error', e => { if (e.target.tagName === 'SCRIPT' || e.target.rel === 'stylesheet') reopen() }, true)
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/newsreader.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/newsreader-italic.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/geist.woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-C23ohfXa.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/first-BTrg9ZvD.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CbCjFDmK.css">
+  </head>
+  <body data-scene="intro">
+    <!-- a photograph of the street, taken by the street itself (see vite.config.js): it is there at once, and the real street takes its place -->
+    <picture id="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/still/tall.webp" /><img src="./img/still/wide.webp" alt="" fetchpriority="high" decoding="async" /></picture>
+    <canvas id="view" aria-label="Mourad Street, a city square in the evening, in 3D. You walk through it and stop at the projects."></canvas>
+
+    <!-- the names of the streets, seen from the helicopter -->
+    <div id="names" aria-hidden="true"></div>
+
+    <!-- the first page. When the visitor leaves the street it comes back (class "sky"): the city is then far below, and has turned into my face -->
+    <section id="intro">
+      <h1>Mourad <em>Hammale</em></h1>
+      <p class="hello">Hello, and welcome to Mourad Street. I’m an AI and machine learning engineer, and I build agents for legal documents at Tranchify. Every big screen here is about something I worked on.</p>
+      <p class="mind">You were walking through <em>my mind.</em></p>
+      <p id="light"><span></span> <button id="there">Leave me a message</button></p>
+      <div class="row" id="keep" hidden>
+        <a id="copy" class="solid" href="https://www.linkedin.com/in/hammale-mourad-5117a5247/" target="_blank" rel="noopener">Copy my message and open LinkedIn</a>
+        <a id="save" download="message-for-mourad">Keep my recording</a>
+      </div>
+      <div class="row">
+        <button id="walk" class="solid">Walk in</button>
+        <button id="tour">Take the tour, 3 min</button>
+        <button class="open-index quiet">Just show me the overview</button>
+      </div>
+      <p class="keys" data-for="mouse">Click where you want to go, or use the arrow keys. Drag to look around. Shift to run.</p>
+      <p class="keys" data-for="touch">Tap where you want to go. Swipe to look around.</p>
+      <p id="sorry" hidden>This browser could not open the street in 3D. Everything is in the list.</p>
+      <div class="row links">
+        <a href="https://www.linkedin.com/in/hammale-mourad-5117a5247/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/hammale2003" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/HAMMALE" target="_blank" rel="noopener">Hugging Face</a>
+      </div>
+      <small>Buildings: NYC Open Data and © OpenStreetMap contributors. <a href="credits.txt" target="_blank">All credits</a></small>
+    </section>
+
+    <p id="coming" role="status">Opening the street<span></span></p>
+    <nav id="places" aria-label="Places in the street"></nav>
+    <div id="speech" aria-hidden="true"><b></b><span></span></div>
+    <p id="heard" aria-live="polite"></p>
+    <button id="act" class="solid"><kbd>E</kbd><span></span></button>
+    <!-- the ways out, always in the same corner -->
+    <div id="ways">
+      <button id="skip"><kbd>Esc</kbd><span>Skip the ride</span></button>
+      <button id="exit"><kbd>Esc</kbd><span>Exit</span></button>
+    </div>
+    <div id="stick"><i></i></div>
+
+    <aside id="card" aria-live="polite">
+      <figure><button id="enlarge" aria-label="Enlarge the picture"><img alt="" /></button><figcaption></figcaption></figure>
+      <h2></h2>
+      <p class="big"><b></b><span></span></p>
+      <p class="text"></p>
+      <ol class="steps"></ol>
+      <p class="tech"></p>
+      <div class="tools"></div>
+      <div class="row">
+        <a class="solid" target="_blank" rel="noopener">See the code</a>
+        <button id="next-card">Next project</button>
+        <button id="close-card" class="quiet">Keep walking</button>
+      </div>
+    </aside>
+
+    <dialog id="zoom"><img alt="" /><button>Close</button></dialog>
+
+    <!-- inside the phone box: two ways to reach me, the telephone and the computer -->
+    <div id="choose" role="group" aria-label="Inside the phone box">
+      <button id="take-phone"><b>Pick up the phone</b><span>Leave a voice message</span></button>
+      <button id="take-desk"><b>Use the computer</b><span>Write a message</span></button>
+    </div>
+    <button id="step-out"><kbd>Esc</kbd><span>Step out</span></button>
+
+    <section id="call" aria-label="The telephone">
+      <h2></h2>
+      <p class="line" aria-live="polite"></p>
+      <canvas width="560" height="84" data-in="rec done" aria-hidden="true"></canvas>
+      <label data-in="done failed">Your email, so I can answer<input type="email" autocomplete="email" /></label>
+      <div class="row">
+        <button class="solid" data-do="record" data-in="dial ready">Record my message</button>
+        <button class="solid" data-do="finish" data-in="rec">Stop</button>
+        <button class="solid" data-do="send" data-in="done failed">Send</button>
+        <button data-do="listen" data-in="done failed">Listen</button>
+        <button data-do="record" data-in="done failed">Record again</button>
+        <button class="solid" data-do="write" data-in="refused">Use the computer</button>
+        <button data-do="record" data-in="refused">Try again</button>
+        <button data-do="hang" data-in="dial ready ask rec done refused failed">Hang up</button>
+      </div>
+      <small data-note="voice"></small>
+    </section>
+
+    <form id="letter" autocomplete="on" aria-label="Write to Mourad">
+      <header><b>New message</b><i></i><i></i><i></i></header>
+      <p><span>To</span>Mourad Hammale</p>
+      <label><span>From</span><input name="email" type="email" autocomplete="email" placeholder="your email" /></label>
+      <textarea name="message" maxlength="600" required aria-label="Your message" placeholder="Write to me here."></textarea>
+      <footer><button class="solid" type="submit">Send</button><small data-note="text"></small></footer>
+    </form>
+
+    <section id="index" aria-label="Overview">
+      <header><div><h2>Some things I <em>built</em></h2><p>There are more that I have not posted here.</p></div><div class="row"><button class="quiet" data-to="role">How I work</button><button class="quiet" data-to="tools">Tech stack</button><button class="quiet" data-to="years">My story</button><button id="close-index">Back to the street</button></div></header>
+      <div class="list"></div>
+      <h2>How I <em>work</em></h2>
+      <div class="role"></div>
+      <h2>What I <em>work with</em></h2>
+      <div class="tools"></div>
+      <h2>From Casablanca <em>to Paris</em></h2>
+      <ol class="years"></ol>
+      <footer class="row">
+        <a href="https://www.linkedin.com/in/hammale-mourad-5117a5247/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/hammale2003" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/HAMMALE" target="_blank" rel="noopener">Hugging Face</a>
+      </footer>
+      <small>Buildings: NYC Open Data and © OpenStreetMap contributors. <a href="credits.txt" target="_blank">All credits</a></small>
+    </section>
+
+  </body>
+</html>

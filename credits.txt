@@ -1,0 +1,75 @@
+PORTFOLIO WORLD: CREDITS AND LICENCES
+
+Everything not listed here (code, texts, drawn posters, city assembly, light) was made for this site.
+
+
+THE CITY
+The square and 17,000 buildings of Manhattan around it, with their heights, the streets, the parks and the shores: NYC Open Data, City of New York, https://opendata.cityofnewyork.us
+Building parts: (c) OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright
+Sky, ground and some street objects: Poly Haven, CC0, https://polyhaven.com
+Telephone and computer of the phone box: "Korean Public Payphone 01" by Um Joorin and "Classic Laptop" by Arrangemonk, Poly Haven, CC0. Changed here: all words repainted, screens redone. The box itself was made for this site.
+Helicopter, buses, trucks, vans, big cars, water tanks, fire escapes, subway stairs and trees: made for this site, with the scripts in blender/.
+Cars: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  From https://github.com/KhronosGroup/glTF-Sample-Assets, started from a public domain model by Unity Fan. Changed here: new wheels, lighter mesh, new colours, taxi sign added, logos removed.
+
+PEOPLE AND MOVEMENTS
+Microsoft Rocketbox avatar library, (c) Microsoft Corporation, MIT licence, https://github.com/microsoft/Microsoft-Rocketbox
+  Changed here: lighter meshes and pictures, movements stored in a smaller format.
+
+THE ROBOTS
+Body: Unitree G1 description, BSD 3-Clause licence, copied below. Changed here: new head, new covers, new colours.
+  This site is not made, supported or approved by Unitree Robotics.
+Hands: Sharpa Wave hand model, Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0. Changed here: lighter mesh, new colours.
+
+THE VOICES
+Artificial voices made with Google AI Studio (Gemini text to speech): Knox, Koda, Puck, Cruz and Elio. No real person was recorded or imitated.
+All other sounds are made by the code of the site.
+
+PICTURES
+Pictures of robots, streets, shops and facades were made with Higgsfield image models and then retouched.
+Photo of the Smart Glove, MedIAssist diagram and road detection: Mourad Hammale.
+School logos belong to CentraleSupelec and Ecole Centrale Casablanca. They only show where Mourad studied.
+Logos of the tools (tech stack): from Mourad's GitHub profile. Each one belongs to its owner and only shows a tool he works with. No company listed there made, supports or approves this site.
+
+SOFTWARE
+three.js, MIT licence, https://threejs.org. Fonts: Newsreader and Geist, SIL Open Font License 1.1.
+
+
+MIT LICENCE (Microsoft Rocketbox, three.js)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+BSD 3-CLAUSE LICENCE (Unitree G1)
+
+Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
